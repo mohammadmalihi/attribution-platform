@@ -1,0 +1,21 @@
+.not-found {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  text-align: center;
+}
+
+.not-found__code {
+  font-size: 64px;
+  font-weight: 800;
+  color: var(--color-brand);
+}
+
+.not-found__text {
+  font-size: 15px;
+  color: var(--text-secondary);
+  margin-bottom: var(--space-3);
+}

@@ -1,0 +1,30 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: attribution-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: attribution
+      POSTGRES_PASSWORD: attribution
+      POSTGRES_DB: attribution
+    ports:
+      - "5432:5432"
+    volumes:
+      - attribution_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U attribution -d attribution"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  adminer:
+    image: adminer:4
+    container_name: attribution-adminer
+    restart: unless-stopped
+    depends_on:
+      - postgres
+    ports:
+      - "8080:8080"
+
+volumes:
+  attribution_pgdata:

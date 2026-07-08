@@ -1,0 +1,59 @@
+.funnel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+}
+
+.funnel__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.funnel__meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.funnel__step {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  font-family: monospace;
+}
+
+.funnel__users {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+.funnel__track {
+  width: 100%;
+  background: var(--bg-muted);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.funnel__bar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+
+  width: 0;
+  min-width: 48px;
+  height: 38px;
+
+  padding: 0 12px;
+  box-sizing: border-box;
+
+  border-radius: inherit;
+  transition: width 0.4s ease;
+}
+
+.funnel__pct {
+  font-size: 12px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+}

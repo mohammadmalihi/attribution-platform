@@ -1,0 +1,30 @@
+.date-range {
+  display: inline-flex;
+  padding: 4px;
+  gap: 2px;
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.date-range__btn {
+  padding: 7px 14px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.date-range__btn:hover {
+  color: var(--text-primary);
+}
+
+.date-range__btn--active {
+  background: var(--bg-surface);
+  color: var(--color-brand);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}

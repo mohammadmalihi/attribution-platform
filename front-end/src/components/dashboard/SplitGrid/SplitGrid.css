@@ -1,0 +1,20 @@
+.split-grid {
+  display: grid;
+  gap: var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.split-grid--1-1 {
+  grid-template-columns: 1fr 1fr;
+}
+
+.split-grid--2-1 {
+  grid-template-columns: 2fr 1fr;
+}
+
+@media (max-width: 960px) {
+  .split-grid--1-1,
+  .split-grid--2-1 {
+    grid-template-columns: 1fr;
+  }
+}

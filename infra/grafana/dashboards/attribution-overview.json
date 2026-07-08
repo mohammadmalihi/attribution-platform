@@ -1,0 +1,87 @@
+{
+  "title": "Attribution Platform Overview",
+  "uid": "attribution-overview",
+  "schemaVersion": 39,
+  "version": 1,
+  "timezone": "browser",
+  "time": { "from": "now-1h", "to": "now" },
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Ingestion rate (events/s)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 0 },
+      "targets": [
+        {
+          "expr": "sum(rate(collector_events_received_total[1m])) by (result)",
+          "legendFormat": "{{result}}"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "title": "Collector request latency (p95)",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 0 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(collector_request_duration_seconds_bucket[5m])) by (le, route))",
+          "legendFormat": "{{route}}"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "title": "Storage worker queue lag",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 8 },
+      "targets": [
+        { "expr": "worker_queue_lag", "legendFormat": "{{queue}}" }
+      ]
+    },
+    {
+      "id": 4,
+      "title": "Attribution results by method",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 8 },
+      "targets": [
+        {
+          "expr": "sum(rate(attribution_results_total[5m])) by (result, method)",
+          "legendFormat": "{{result}}/{{method}}"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "title": "Reporting API p95 query duration",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 0, "y": 16 },
+      "targets": [
+        {
+          "expr": "histogram_quantile(0.95, sum(rate(reporting_query_duration_seconds_bucket[5m])) by (le, report))",
+          "legendFormat": "{{report}}"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "title": "Anti-fraud flags per minute",
+      "type": "timeseries",
+      "gridPos": { "h": 8, "w": 12, "x": 12, "y": 16 },
+      "targets": [
+        {
+          "expr": "sum(rate(antifraud_flags_total[5m])) by (entity_type, outcome) * 60",
+          "legendFormat": "{{entity_type}}/{{outcome}}"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "title": "Service up/down",
+      "type": "table",
+      "gridPos": { "h": 6, "w": 24, "x": 0, "y": 24 },
+      "targets": [{ "expr": "up", "legendFormat": "{{job}}" }]
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+packages:
+  - 'services/*'
+  - 'packages/*'
+  - 'sdk-web'
+  - 'dashboard'
+  - 'front-end'
+
+overrides:
+  ioredis: 5.11.1

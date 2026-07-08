@@ -1,0 +1,62 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.field__label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.field__control {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  background: var(--bg-surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 0 12px;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field__control:focus-within {
+  border-color: var(--color-brand);
+  box-shadow: 0 0 0 3px var(--color-brand-soft);
+}
+
+.field__control--error {
+  border-color: var(--color-danger);
+}
+
+.field__leading {
+  display: inline-flex;
+  color: var(--text-muted);
+}
+
+.field__input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 14px;
+  padding: 11px 0;
+  min-width: 0;
+}
+
+.field__input::placeholder {
+  color: var(--text-muted);
+}
+
+.field__input:read-only {
+  color: var(--text-secondary);
+  cursor: default;
+}
+
+.field__error {
+  font-size: 12px;
+  color: var(--color-danger);
+}

@@ -1,0 +1,39 @@
+.create-app__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.create-app__row > :first-child {
+  flex: 1;
+}
+
+.create-app__success {
+  font-size: 14px;
+  color: var(--text-primary);
+  margin-bottom: var(--space-3);
+}
+
+.create-app__key-row {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--bg-muted);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+}
+
+.create-app__key {
+  flex: 1;
+  font-size: 13px;
+  color: var(--text-primary);
+  word-break: break-all;
+  font-family: monospace;
+}
+
+.create-app__footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}

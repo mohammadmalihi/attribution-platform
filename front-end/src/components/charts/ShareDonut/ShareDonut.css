@@ -1,0 +1,35 @@
+.share-donut {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-4);
+}
+
+.share-donut__legend {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+}
+
+.share-donut__item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+}
+
+.share-donut__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.share-donut__label {
+  color: var(--text-secondary);
+}
+
+.share-donut__value {
+  margin-inline-start: auto;
+  font-weight: 600;
+  color: var(--text-primary);
+}

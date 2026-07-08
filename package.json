@@ -1,0 +1,40 @@
+{
+  "name": "attribution-platform",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.34.4",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "pnpm -r build",
+    "start:docker": "pnpm run infra:up",
+    "dev:all": "pnpm --parallel --filter @attribution/health --filter @attribution/collector --filter @attribution/worker --filter @attribution/attribution --filter @attribution/reporting --filter @attribution/antifraud --filter @attribution/dashboard run dev",
+    "typecheck": "pnpm -r typecheck",
+    "test": "pnpm -r test",
+    "dev:health": "pnpm --filter @attribution/health dev",
+    "start:health": "pnpm --filter @attribution/health start",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "infra:up": "docker compose -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose -f infra/docker-compose.yml down",
+    "infra:logs": "docker compose -f infra/docker-compose.yml logs -f",
+    "infra:reset": "docker compose -f infra/docker-compose.yml down -v",
+    "observability:up": "docker compose -f infra/observability.yml up -d",
+    "observability:down": "docker compose -f infra/observability.yml down",
+    "observability:reset": "docker compose -f infra/observability.yml down -v"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.17.0",
+    "eslint": "^9.17.0",
+    "eslint-config-prettier": "^9.1.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "prettier": "^3.4.2",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.19.0"
+  }
+}

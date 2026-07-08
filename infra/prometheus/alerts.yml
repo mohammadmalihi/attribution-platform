@@ -1,0 +1,65 @@
+groups:
+  - name: attribution-platform
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: '{{ $labels.job }} is down'
+          description: 'Prometheus has not been able to scrape {{ $labels.job }} for 1 minute.'
+
+      - alert: CollectorHighErrorRate
+        expr: rate(collector_errors_total[5m]) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Collector error rate is elevated'
+          description: 'collector_errors_total is increasing faster than 1/s over 5 minutes.'
+
+      - alert: CollectorBackpressure
+        expr: increase(collector_errors_total{type="backpressure"}[10m]) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Collector is shedding load due to backpressure'
+          description: 'The ingestion queue is deep enough that the collector is returning 503s.'
+
+      - alert: WorkerDeadLetterSpike
+        expr: increase(worker_dead_letter_total[15m]) > 20
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Storage worker is dead-lettering malformed events'
+          description: 'More than 20 events were routed to the dead-letter queue in 15 minutes.'
+
+      - alert: WorkerQueueLagHigh
+        expr: worker_queue_lag > 10000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Storage worker queue lag is high'
+          description: 'A source queue has more than 10k waiting jobs for 5 minutes; the worker is falling behind.'
+
+      - alert: ReportingSlowQueries
+        expr: histogram_quantile(0.95, rate(reporting_query_duration_seconds_bucket[5m])) > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Reporting API p95 query latency is above 1s'
+          description: 'Consider adding a rollup or reducing the requested time range.'
+
+      - alert: AntifraudHighFlagRate
+        expr: rate(antifraud_flags_total{outcome="flagged"}[15m]) > 5
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: 'Anti-fraud is flagging traffic at an unusually high rate'
+          description: 'More than 5 flagged clicks/conversions per second sustained over 5 minutes; check for a bot/click-fraud campaign.'

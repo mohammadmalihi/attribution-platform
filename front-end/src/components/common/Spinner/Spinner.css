@@ -1,0 +1,14 @@
+.spinner {
+  display: inline-block;
+  border-style: solid;
+  border-color: var(--border-color);
+  border-top-color: var(--color-brand);
+  border-radius: 50%;
+  animation: spinner-rotate 0.7s linear infinite;
+}
+
+@keyframes spinner-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}

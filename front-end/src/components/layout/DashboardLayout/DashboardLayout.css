@@ -1,0 +1,35 @@
+.layout {
+  min-height: 100vh;
+}
+
+.layout__main {
+  margin-inline-start: var(--sidebar-width);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout__content {
+  flex: 1;
+  padding: var(--space-5);
+  max-width: 1320px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.layout__overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 16, 0.45);
+  z-index: 35;
+}
+
+@media (max-width: 960px) {
+  .layout__main {
+    margin-inline-start: 0;
+  }
+
+  .layout__content {
+    padding: var(--space-4);
+  }
+}

@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Attribution SDK Sample - Home</title>
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 640px;
+        margin: 48px auto;
+        padding: 0 16px;
+      }
+      code {
+        background: #f2f2f2;
+        padding: 2px 6px;
+        border-radius: 4px;
+      }
+      #status {
+        white-space: pre-wrap;
+        background: #111;
+        color: #0f0;
+        padding: 12px;
+        border-radius: 6px;
+        font-size: 13px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Attribution SDK Sample</h1>
+    <p>
+      This page loads the SDK via the async loader snippet and sends an automatic
+      <code>page_view</code>.
+    </p>
+    <p><a href="/landing">Go to the tracking-link landing page demo</a></p>
+    <pre id="status">loading...</pre>
+
+    <script>
+      (function (w, d) {
+        var existing = w.attribution && w.attribution.q ? w.attribution.q : [];
+        var stub = function () {
+          stub.q.push(arguments);
+        };
+        stub.q = existing;
+        var methods = [
+          'init',
+          'track',
+          'trackPageView',
+          'identify',
+          'setConsent',
+          'reset',
+          'flush',
+        ];
+        for (var i = 0; i < methods.length; i += 1) {
+          (function (name) {
+            stub[name] = function () {
+              stub.q.push([name].concat(Array.prototype.slice.call(arguments)));
+            };
+          })(methods[i]);
+        }
+        w.attribution = stub;
+        var script = d.createElement('script');
+        script.async = true;
+        script.src = '/dist/attribution-sdk.global.js';
+        d.head.appendChild(script);
+      })(window, document);
+
+      attribution.init('dev-key-123', { apiUrl: 'http://localhost:4001' });
+    </script>
+    <script>
+      setTimeout(function () {
+        document.getElementById('status').textContent =
+          'visitor_id: ' +
+          localStorage.getItem('attribution:visitor_id') +
+          '\n' +
+          'queued events flushed to http://localhost:4001/v1/events';
+      }, 500);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+.upload-build {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.upload-build__input {
+  display: none;
+}
+
+.upload-build__meta {
+  font-size: 12px;
+  color: var(--text-secondary);
+  max-width: 220px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.upload-build__meta--empty {
+  color: var(--text-muted);
+}
+
+.upload-build__error {
+  font-size: 12px;
+  color: var(--color-danger);
+}
